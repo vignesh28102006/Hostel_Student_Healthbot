@@ -47,7 +47,7 @@ console = Console()
 
 # Constants
 DB_FILE = "health_logs.db"
-SYMPTOMS_DB = "symptoms_db.json"
+SYMPTOMS_DB = Path(__file__).resolve().with_name("symptoms_db.json")
 SESSION_START_TIME = time.time()
 
 # ASCII Art for body map
@@ -254,7 +254,7 @@ def init_db():
 def load_symptoms_db() -> Dict:
     """Load symptoms database from JSON file."""
     try:
-        with open(SYMPTOMS_DB, 'r') as f:
+        with SYMPTOMS_DB.open(encoding="utf-8") as f:
             console.print("[green]✅ Symptoms database loaded successfully![/green]")
             return json.load(f)
     except Exception as e:
